@@ -259,7 +259,7 @@
     }
   </style>
   <!-- キャッシュバスター付きで dialogs.js を読み込み -->
-  <script src="./dialogs.js?v=20261128_all"></script>
+  <script src="./dialogs.js?v=20261204_all"></script>
 </head>
 <body>
   <main class="wrap">
@@ -269,6 +269,7 @@
         <small>ONE SENTENCE REVIEW · 2026</small>
       </a>
       <div class="header-btns">
+        <button id="voiceSettingsBtn" class="icon-btn" title="音声・再生速度の設定">🔊 音声設定</button>
         <button id="importExportBtn" class="icon-btn" title="データ取り込み・保存">📂 データ管理</button>
       </div>
     </header>
@@ -1397,6 +1398,41 @@
     "url": "https://get-the-dream.com/20261127",
     "status": "本文確認済み",
     "keySentence": null
+  },
+  {
+    "lesson": 161,
+    "theme": "発言パターン 許可を求める",
+    "url": "https://get-the-dream.com/20261130",
+    "status": "本文取得済み",
+    "keySentence": "Would it be OK if I parked here?"
+  },
+  {
+    "lesson": 162,
+    "theme": "発言パターン 意見を求める",
+    "url": "https://get-the-dream.com/20261201",
+    "status": "本文取得済み",
+    "keySentence": "What do you think about this idea?"
+  },
+  {
+    "lesson": 163,
+    "theme": "発言パターン 助言・アドバイスを求める",
+    "url": "https://get-the-dream.com/20261202",
+    "status": "本文取得済み",
+    "keySentence": "What do you think I should do?"
+  },
+  {
+    "lesson": 164,
+    "theme": "発言パターン 印象・感想を求める",
+    "url": "https://get-the-dream.com/20261203",
+    "status": "本文取得済み",
+    "keySentence": "How did you like the movie?"
+  },
+  {
+    "lesson": 165,
+    "theme": "今週の Review",
+    "url": "https://get-the-dream.com/20261204",
+    "status": "本文確認済み",
+    "keySentence": null
   }
 ]
   </script>
@@ -1406,7 +1442,7 @@
     'use strict';
 
     // ==========================================
-    // 1. カタログ読み込み（Lesson 1〜160、5の倍数は除外）
+    // 1. カタログ読み込み（Lesson 1〜165、5の倍数は除外）
     // ==========================================
     const rawCatalog = JSON.parse(document.querySelector('#catalog').textContent || '[]');
     // Review回（5の倍数）を自動除外
@@ -1433,6 +1469,9 @@
     const STORAGE_KEY_CUSTOM = 'gemini_dialogs_custom_v2';
     const STORAGE_KEY_RATINGS = 'gemini_dialogs_ratings_v2';
     const STORAGE_KEY_MODE = 'gemini_dialogs_mode_v2';
+    const STORAGE_KEY_VOICE = 'gemini_dialogs_voice_v1';
+    const STORAGE_KEY_RATE = 'gemini_dialogs_rate_v1';
+    const STORAGE_KEY_AUTO_SPEAK = 'gemini_dialogs_auto_speak_v1';
 
     // 確実に EXTERNAL_DIALOGS を取得（window / globalThis / スコープ変数すべてチェック）
     let externalData = null;
@@ -1497,7 +1536,8 @@
     function getAllAvailableDialogs() {
       const all = [];
       const custom = getCustomDialogs();
-      for (let l = 1; l <= 160; l++) {
+      const maxLesson = rawCatalog.length ? Math.max(...rawCatalog.map(item => item.lesson)) : 165;
+      for (let l = 1; l <= maxLesson; l++) {
         if (l % 5 === 0) continue;
         if (Array.isArray(custom[l]) && custom[l].length > 0) {
           all.push(...custom[l]);
@@ -1508,15 +1548,119 @@
       return all;
     }
 
+    function getVoiceURI() {
+      return localStorage.getItem(STORAGE_KEY_VOICE) || '';
+    }
+
+    function saveVoiceURI(uri) {
+      localStorage.setItem(STORAGE_KEY_VOICE, uri);
+    }
+
+    function getSpeakRate() {
+      const val = parseFloat(localStorage.getItem(STORAGE_KEY_RATE) || '0.95');
+      return Number.isFinite(val) ? Math.min(1.5, Math.max(0.5, val)) : 0.95;
+    }
+
+    function saveSpeakRate(rate) {
+      localStorage.setItem(STORAGE_KEY_RATE, String(rate));
+    }
+
+    function getAutoSpeak() {
+      const val = localStorage.getItem(STORAGE_KEY_AUTO_SPEAK);
+      return val === null ? true : val === 'true';
+    }
+
+    function saveAutoSpeak(enabled) {
+      localStorage.setItem(STORAGE_KEY_AUTO_SPEAK, enabled ? 'true' : 'false');
+    }
+
     // ==========================================
-    // 4. Web Speech API (音声再生)
+    // 4. Web Speech API (音声再生・高音質音声の優先選択)
     // ==========================================
-    function speak(text) {
+    let cachedVoices = [];
+    let currentScreen = 'home';
+
+    function scoreEnglishVoice(v) {
+      const name = (v.name || '').toLowerCase();
+      const lang = (v.lang || '').toLowerCase();
+      let score = 0;
+
+      // 言語優先度 (en-US を最優先、次いで en-GB / en-AU / その他英語)
+      if (lang === 'en-us' || lang === 'en_us') score += 100;
+      else if (lang === 'en-gb' || lang === 'en_gb') score += 75;
+      else if (lang === 'en-au' || lang === 'en-ca') score += 60;
+      else if (lang.startsWith('en')) score += 40;
+      else return -1;
+
+      // Neural / Online / Enhanced 系を強く優先
+      if (name.includes('natural')) score += 200;
+      if (name.includes('online')) score += 120;
+      if (name.includes('neural')) score += 120;
+      if (name.includes('premium')) score += 140;
+      if (name.includes('enhanced')) score += 110;
+      if (name.includes('siri')) score += 100;
+      if (name.includes('google us english')) score += 170;
+      else if (name.includes('google uk english')) score += 150;
+      else if (name.includes('google')) score += 110;
+
+      // 人気のある自然な英語音声名
+      if (/\b(aria|jenny|guy|andrew|emma|brian|ava|zoe|nicky|allison)\b/.test(name)) score += 45;
+      if (/\b(samantha|daniel|alex|karen|serena)\b/.test(name)) score += 20;
+
+      // 従来の機械的なローカル音声はフォールバック用に優先度を下げる
+      if (/\b(david|zira|mark|richard|george|hazel|susan|heera|ravi)\b/.test(name) && !name.includes('natural') && !name.includes('online')) {
+        score -= 40;
+      }
+      if (name.includes('espeak') || name.includes('compact')) score -= 60;
+
+      if (!v.localService) score += 15;
+      return score;
+    }
+
+    function getEnglishVoices() {
+      if (!('speechSynthesis' in window)) return [];
+      const all = window.speechSynthesis.getVoices();
+      if (all && all.length) {
+        cachedVoices = all;
+      }
+      return cachedVoices
+        .filter(v => /^en([-_]|$)/i.test(v.lang || ''))
+        .sort((a, b) => scoreEnglishVoice(b) - scoreEnglishVoice(a));
+    }
+
+    function resolveActiveVoice() {
+      const voices = getEnglishVoices();
+      if (!voices.length) return null;
+      const savedURI = getVoiceURI();
+      if (savedURI) {
+        const matched = voices.find(v => v.voiceURI === savedURI || v.name === savedURI);
+        if (matched) return matched;
+      }
+      return voices[0];
+    }
+
+    if ('speechSynthesis' in window) {
+      getEnglishVoices();
+      if (typeof window.speechSynthesis.addEventListener === 'function') {
+        window.speechSynthesis.addEventListener('voiceschanged', () => {
+          getEnglishVoices();
+          if (currentScreen === 'voice') renderVoiceSettings();
+        });
+      }
+    }
+
+    function speak(text, opts = {}) {
       if (!('speechSynthesis' in window)) return;
       window.speechSynthesis.cancel();
       const ut = new SpeechSynthesisUtterance(text);
-      ut.lang = 'en-US';
-      ut.rate = 0.95;
+      const voice = resolveActiveVoice();
+      if (voice) {
+        ut.voice = voice;
+        ut.lang = voice.lang || 'en-US';
+      } else {
+        ut.lang = 'en-US';
+      }
+      ut.rate = typeof opts.rate === 'number' ? opts.rate : getSpeakRate();
       window.speechSynthesis.speak(ut);
     }
 
@@ -1583,6 +1727,7 @@
     // 画面: レッスン一覧 (Home)
     // ------------------------------------------
     function renderHome() {
+      currentScreen = 'home';
       const allCards = getAllAvailableDialogs();
       const filtered = catalog.filter(l => {
         if (!searchQuery) return true;
@@ -1700,6 +1845,7 @@
     // 画面: 練習画面 (Practice)
     // ------------------------------------------
     function renderPractice() {
+      currentScreen = 'practice';
       if (!currentCard) {
         renderHome();
         return;
@@ -1735,11 +1881,18 @@
 
           ${isRevealed ? `
             <div class="answer-box">
-              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-                <span class="eyebrow" style="color:var(--primary);">模範解答</span>
-                <button class="speech-btn" id="speakBtn">🔊 音声を再生</button>
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+                <span class="eyebrow" style="color:var(--primary);margin:0;">模範解答</span>
+                <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+                  <button class="speech-btn" id="speakSlowBtn" title="0.75倍速で再生">🐢 ゆっくり</button>
+                  <button class="speech-btn" id="speakBtn">🔊 音声を再生</button>
+                </div>
               </div>
               <div class="answer-text" lang="en">${esc(currentCard.en)}</div>
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+                <span class="small">音声: ${esc(resolveActiveVoice()?.name || 'システム標準')} (${getSpeakRate().toFixed(2)}x)</span>
+                <button class="back" id="openVoiceSettingsFromPractice" style="font-size:12px;padding:2px 0;">音声を変更</button>
+              </div>
             </div>
 
             <p class="muted" style="text-align:center;font-size:13px;margin:20px 0 10px;">自分の解答と比べてどうでしたか？</p>
@@ -1765,10 +1918,14 @@
         document.querySelector('#revealBtn').onclick = () => {
           isRevealed = true;
           renderPractice();
-          speak(currentCard.en);
+          if (getAutoSpeak()) {
+            speak(currentCard.en);
+          }
         };
       } else {
         document.querySelector('#speakBtn').onclick = () => speak(currentCard.en);
+        document.querySelector('#speakSlowBtn').onclick = () => speak(currentCard.en, { rate: 0.75 });
+        document.querySelector('#openVoiceSettingsFromPractice').onclick = () => renderVoiceSettings('practice');
         
         document.querySelector('#goodBtn').onclick = () => {
           const r = getRatings();
@@ -1794,6 +1951,7 @@
     // 画面: レッスン文の編集・追加 (Edit)
     // ------------------------------------------
     function renderEdit(lObj) {
+      currentScreen = 'edit';
       const lNum = lObj.lesson;
       const currentList = getDialogsForLesson(lNum);
       const textVal = currentList.map(item => `${item.ja} | ${item.en}`).join('\n');
@@ -1872,9 +2030,113 @@
     }
 
     // ------------------------------------------
+    // 画面: 音声設定 (Voice Settings)
+    // ------------------------------------------
+    function renderVoiceSettings(returnTo = 'home') {
+      currentScreen = 'voice';
+      const voices = getEnglishVoices();
+      const savedURI = getVoiceURI();
+      const activeVoice = resolveActiveVoice();
+      const rate = getSpeakRate();
+      const autoSpeak = getAutoSpeak();
+
+      screen.innerHTML = `
+        <div class="topline">
+          <button class="back" id="backFromVoice">← 戻る</button>
+          <span class="count">音声設定</span>
+        </div>
+
+        <article class="card">
+          <p class="eyebrow">VOICE &amp; PLAYBACK</p>
+          <h1 class="title">音声と再生速度の設定</h1>
+          <p class="muted">お使いのブラウザーで利用できる英語音声の中から、聞き取りやすい声と速度を選べます。</p>
+
+          <div style="margin:20px 0;">
+            <label for="voiceSelect" style="display:block;font-weight:700;font-size:14px;margin-bottom:8px;">使用する音声</label>
+            <select id="voiceSelect">
+              <option value="" ${!savedURI ? 'selected' : ''}>自動（おすすめの高音質音声を優先）</option>
+              ${voices.map(v => {
+                const uri = v.voiceURI || v.name;
+                const qualityTag = /natural|online|google|enhanced|premium|siri/i.test(v.name) ? ' ★高音質' : '';
+                return `<option value="${esc(uri)}" ${savedURI === uri ? 'selected' : ''}>${esc(v.name)} (${esc(v.lang)})${qualityTag}</option>`;
+              }).join('')}
+            </select>
+            <p class="small" style="margin:8px 0 0;">
+              現在の適用音声: <strong>${esc(activeVoice ? `${activeVoice.name} (${activeVoice.lang})` : '見つかりません（システム標準）')}</strong>
+            </p>
+          </div>
+
+          <div style="margin:22px 0;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+              <label for="rateRange" style="font-weight:700;font-size:14px;">再生速度</label>
+              <strong id="rateLabel" style="color:var(--primary);">${rate.toFixed(2)}x</strong>
+            </div>
+            <input type="range" id="rateRange" min="0.7" max="1.3" step="0.05" value="${rate}" style="width:100%;accent-color:var(--primary);">
+            <div class="row" style="margin-top:10px;flex-wrap:wrap;">
+              ${[0.8, 0.9, 0.95, 1.0, 1.1].map(r => `
+                <button class="button secondary rate-preset" data-rate="${r}" style="padding:8px 10px;font-size:13px;${Math.abs(rate - r) < 0.01 ? 'outline:2px solid var(--primary);' : ''}">${r.toFixed(2)}x</button>
+              `).join('')}
+            </div>
+          </div>
+
+          <div style="margin:22px 0;padding:14px 16px;background:#f9fbf8;border:1px solid #e2e8df;border-radius:14px;">
+            <label style="display:flex;align-items:center;gap:10px;cursor:pointer;font-weight:600;font-size:14px;">
+              <input type="checkbox" id="autoSpeakCheck" ${autoSpeak ? 'checked' : ''} style="width:18px;height:18px;accent-color:var(--primary);">
+              「答えを見る」を押したときに音声を自動再生する
+            </label>
+          </div>
+
+          <button class="button primary full" id="testSpeakBtn">🔊 この設定でテスト再生</button>
+
+          <div class="notice" style="margin-top:18px;">
+            <strong>より自然な音声にするヒント：</strong><br>
+            ・<strong>Windows / Mac (Microsoft Edge)</strong>：「Natural (Online)」の音声（例: Jenny / Aria / Andrew）が非常に自然です。<br>
+            ・<strong>Chrome</strong>：「Google US English」が標準音声より自然です。<br>
+            ・<strong>iPhone / iPad</strong>：「設定 ＞ アクセシビリティ ＞ 読み上げコンテンツ ＞ 声 ＞ 英語」から「拡張」または「プレミアム」音声をダウンロードすると飛躍的に良くなります。
+          </div>
+        </article>
+      `;
+
+      document.querySelector('#backFromVoice').onclick = () => {
+        if (returnTo === 'practice' && currentCard) renderPractice();
+        else renderHome();
+      };
+
+      document.querySelector('#voiceSelect').onchange = (e) => {
+        saveVoiceURI(e.target.value);
+        renderVoiceSettings(returnTo);
+      };
+
+      const rateRange = document.querySelector('#rateRange');
+      const rateLabel = document.querySelector('#rateLabel');
+      rateRange.oninput = (e) => {
+        const val = parseFloat(e.target.value);
+        rateLabel.textContent = `${val.toFixed(2)}x`;
+        saveSpeakRate(val);
+      };
+      rateRange.onchange = () => renderVoiceSettings(returnTo);
+
+      document.querySelectorAll('.rate-preset').forEach(btn => {
+        btn.onclick = () => {
+          saveSpeakRate(parseFloat(btn.dataset.rate));
+          renderVoiceSettings(returnTo);
+        };
+      });
+
+      document.querySelector('#autoSpeakCheck').onchange = (e) => {
+        saveAutoSpeak(e.target.checked);
+      };
+
+      document.querySelector('#testSpeakBtn').onclick = () => {
+        speak("Hi, how's it going? Would it be possible to push the meeting back until next Tuesday?");
+      };
+    }
+
+    // ------------------------------------------
     // 画面: データ管理（インポート／エクスポート）
     // ------------------------------------------
     function renderDataManagement() {
+      currentScreen = 'data';
       screen.innerHTML = `
         <div class="topline">
           <button class="back" id="backFromData">← ホームに戻る</button>
@@ -1958,6 +2220,7 @@
       };
     }
 
+    document.querySelector('#voiceSettingsBtn').onclick = () => renderVoiceSettings(currentScreen === 'practice' ? 'practice' : 'home');
     document.querySelector('#importExportBtn').onclick = () => renderDataManagement();
 
     window.addEventListener('hashchange', () => {

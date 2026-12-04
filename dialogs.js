@@ -1,7 +1,7 @@
 /**
- * ラジオ英会話 ダイアログデータ (通年完全版: Lesson 1〜160)
+ * ラジオ英会話 ダイアログデータ (通年完全版: Lesson 1〜165)
  * ※5の倍数（Review回）は除外
- * 全128レッスン・計 972 問
+ * 全132レッスン・計 1006 問
  */
 const EXTERNAL_DIALOGS = [
 
@@ -6347,6 +6347,226 @@ const EXTERNAL_DIALOGS = [
     id: "L159-08",
     ja: "ご理解に感謝します。",
     en: "I appreciate your understanding."
+  },
+
+  // ==========================================
+  // Lesson 161
+  // ==========================================
+  {
+    lesson: 161,
+    id: "L161-01",
+    ja: "こんにちは、エミリー。 私のヒロト2000GTから変な音がするんです。",
+    en: "Hi, Emily. My Hiroto 2000GT has been making a strange noise."
+  },
+  {
+    lesson: 161,
+    id: "L161-02",
+    ja: "どのような音ですか?",
+    en: "What kind of noise is it?"
+  },
+  {
+    lesson: 161,
+    id: "L161-03",
+    ja: "左に曲がるたびに、前のほうからガタガタという音がするんです。",
+    en: "A rattling sound comes from the front whenever I turn left."
+  },
+  {
+    lesson: 161,
+    id: "L161-04",
+    ja: "わかりました。 ダイチは別の修理を終えるところですが、もうすぐ点検できます。",
+    en: "I see. Daichi is finishing another repair, but he can inspect it soon."
+  },
+  {
+    lesson: 161,
+    id: "L161-05",
+    ja: "ここに駐車してもよいでしょうか?",
+    en: "Would it be OK if I parked here?"
+  },
+  {
+    lesson: 161,
+    id: "L161-06",
+    ja: "はい、青いトラックの横にとめて、鍵を私に渡してください。",
+    en: "Yes, please leave it beside the blue truck and give me the key."
+  },
+  {
+    lesson: 161,
+    id: "L161-07",
+    ja: "わかりました。 深刻な問題だと思いますか?",
+    en: "All right. Do you think it’s serious?"
+  },
+  {
+    lesson: 161,
+    id: "L161-08",
+    ja: "まだ何とも言えませんが、点検が終わったらお電話します。",
+    en: "It’s hard to say, but we’ll call you after the inspection."
+  },
+  {
+    lesson: 161,
+    id: "L161-09",
+    ja: "ありがとう。 近くで待っています。",
+    en: "Thanks. I’ll wait nearby."
+  },
+
+  // ==========================================
+  // Lesson 162
+  // ==========================================
+  {
+    lesson: 162,
+    id: "L162-01",
+    ja: "ユキコ、次の金曜日にイーサンの高校でゲストスピーカーを務めるそうだね。",
+    en: "Yukiko, I heard you’ll be a guest speaker at Ethan’s high school next Friday."
+  },
+  {
+    lesson: 162,
+    id: "L162-02",
+    ja: "はい。 国際的な技術チームで働くことについて話すつもりです。",
+    en: "Yes. I’m going to talk about working with international technology teams."
+  },
+  {
+    lesson: 162,
+    id: "L162-03",
+    ja: "私も一緒に行って、プログラムコーディネーターのカレンに自己紹介したいと思っているんだ。 この案についてどう思う?",
+    en: "I’d like to come with you and introduce myself to Karen, the program coordinator. What do you think about this idea?"
+  },
+  {
+    lesson: 162,
+    id: "L162-04",
+    ja: "とてもよい考えだと思います。 カレンもオオニシイノベーションのCEOに会えたら喜ぶでしょう。",
+    en: "I think it’s an excellent idea. Karen would appreciate meeting the CEO of Onishi Innovation."
+  },
+  {
+    lesson: 162,
+    id: "L162-05",
+    ja: "よかった。 私からも生徒たちに少し話ができるかもしれないね。",
+    en: "Good. Perhaps I could also say a few words to the students."
+  },
+  {
+    lesson: 162,
+    id: "L162-06",
+    ja: "ぜひお願いします。 社長の経験をお話しいただければ、行事がさらに有意義なものになります。 本日、カレンに連絡してみます。",
+    en: "Absolutely. Your experience would make the event more meaningful. I’ll contact Karen today."
+  },
+
+  // ==========================================
+  // Lesson 163
+  // ==========================================
+  {
+    lesson: 163,
+    id: "L163-01",
+    ja: "アビゲイル、毎朝もう少しで仕事に遅刻しそうになるんだ。 どうしたらいいと思う?",
+    en: "Abigail, I’m almost late for work every morning. What do you think I should do?"
+  },
+  {
+    lesson: 163,
+    id: "L163-02",
+    ja: "まず、目覚ましのスヌーズボタンを3回も押すのをやめることね。",
+    en: "First, stop hitting the snooze button three times."
+  },
+  {
+    lesson: 163,
+    id: "L163-03",
+    ja: "わかってるけど、目覚ましが鳴るときはまだ疲れ切っているんだ。",
+    en: "I know, but I’m still exhausted when the alarm rings."
+  },
+  {
+    lesson: 163,
+    id: "L163-04",
+    ja: "それなら、もっと早く寝て、夜のうちに服とバッグを準備しておけば。",
+    en: "Then go to bed earlier and prepare your clothes and bag at night."
+  },
+  {
+    lesson: 163,
+    id: "L163-05",
+    ja: "もっともだね。 朝食も前もって用意したほうがいいかな?",
+    en: "That sounds sensible. Should I make breakfast ahead of time, too?"
+  },
+  {
+    lesson: 163,
+    id: "L163-06",
+    ja: "ええ。 それから、携帯電話を部屋の反対側に置くといいよ。",
+    en: "Yes. You could also leave your phone across the room."
+  },
+  {
+    lesson: 163,
+    id: "L163-07",
+    ja: "そうすれば、目覚ましを止めるために起き上がらないといけないってこと?",
+    en: "So I’ll have to get up to turn off the alarm?"
+  },
+  {
+    lesson: 163,
+    id: "L163-08",
+    ja: "そのとおり。 それと、夜遅くに動画を見るのは禁止ね。",
+    en: "Exactly. And no late-night videos."
+  },
+  {
+    lesson: 163,
+    id: "L163-09",
+    ja: "今夜からやってみるよ。",
+    en: "I’ll try that tonight."
+  },
+
+  // ==========================================
+  // Lesson 164
+  // ==========================================
+  {
+    lesson: 164,
+    id: "L164-01",
+    ja: "サラ、『のびーるちゃん物語』を見たの?",
+    en: "Sarah, did you see Nobiiru-chan Story?"
+  },
+  {
+    lesson: 164,
+    id: "L164-02",
+    ja: "うん、昨晩、大学の近くにある映画館で見たよ。",
+    en: "Yes, I watched it at the movie theater near campus last night."
+  },
+  {
+    lesson: 164,
+    id: "L164-03",
+    ja: "その映画、どうだった?",
+    en: "How did you like the movie?"
+  },
+  {
+    lesson: 164,
+    id: "L164-04",
+    ja: "思っていたよりもハラハラする映画で、ある場面は本当に怖かった。",
+    en: "It was more suspenseful than I expected, and one scene really scared me."
+  },
+  {
+    lesson: 164,
+    id: "L164-05",
+    ja: "どの場面?",
+    en: "Which scene was that?"
+  },
+  {
+    lesson: 164,
+    id: "L164-06",
+    ja: "「のびーるちゃん」がテレビから出てくる場面。 次に何が起こるのか、誰にもわからなかったの。",
+    en: "The scene where Nobiiru-chan came out of the television. Nobody knew what would happen next."
+  },
+  {
+    lesson: 164,
+    id: "L164-07",
+    ja: "不気味だね。 叫んだ?",
+    en: "That sounds creepy. Did you scream?"
+  },
+  {
+    lesson: 164,
+    id: "L164-08",
+    ja: "少しね。 でも、隣にいた男の人のほうが、ずっと大きな声で叫んでいたよ。",
+    en: "A little. The guy beside me screamed much louder though."
+  },
+  {
+    lesson: 164,
+    id: "L164-09",
+    ja: "今それを聞いたら見たくなったよ。",
+    en: "Now I want to see it."
+  },
+  {
+    lesson: 164,
+    id: "L164-10",
+    ja: "ぜひ見て、でも、ひとりでは見ないほうがいいよ!",
+    en: "You should, but don’t watch it alone!"
   }
 ];
 
