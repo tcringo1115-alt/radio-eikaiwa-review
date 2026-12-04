@@ -1580,6 +1580,11 @@
     let cachedVoices = [];
     let currentScreen = 'home';
 
+    function isIOSDevice() {
+      const ua = navigator.userAgent || '';
+      return /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    }
+
     function scoreEnglishVoice(v) {
       const name = (v.name || '').toLowerCase();
       const lang = (v.lang || '').toLowerCase();
@@ -1592,13 +1597,15 @@
       else if (lang.startsWith('en')) score += 40;
       else return -1;
 
+      // iOS SafariではSiri音声がgetVoices()に並んでもWeb Speech APIで無音になることがあるため自動選択から除外
+      if (name.includes('siri')) score -= 300;
+
       // Neural / Online / Enhanced 系を強く優先
       if (name.includes('natural')) score += 200;
       if (name.includes('online')) score += 120;
       if (name.includes('neural')) score += 120;
       if (name.includes('premium')) score += 140;
       if (name.includes('enhanced')) score += 110;
-      if (name.includes('siri')) score += 100;
       if (name.includes('google us english')) score += 170;
       else if (name.includes('google uk english')) score += 150;
       else if (name.includes('google')) score += 110;
@@ -1613,7 +1620,7 @@
       }
       if (name.includes('espeak') || name.includes('compact')) score -= 60;
 
-      if (!v.localService) score += 15;
+      if (!v.localService && !isIOSDevice()) score += 15;
       return score;
     }
 
@@ -1630,12 +1637,14 @@
 
     function resolveActiveVoice() {
       const voices = getEnglishVoices();
-      if (!voices.length) return null;
       const savedURI = getVoiceURI();
       if (savedURI) {
         const matched = voices.find(v => v.voiceURI === savedURI || v.name === savedURI);
         if (matched) return matched;
       }
+      // iPhone/iPadでは「自動」時はut.voiceを指定せずSafari標準(en-US)を使う（特定音声指定による無音化を防ぐ）
+      if (isIOSDevice()) return null;
+      if (!voices.length) return null;
       return voices[0];
     }
 
@@ -1651,9 +1660,15 @@
 
     function speak(text, opts = {}) {
       if (!('speechSynthesis' in window)) return;
-      window.speechSynthesis.cancel();
+      const synth = window.speechSynthesis;
+      if (synth.speaking || synth.pending) {
+        synth.cancel();
+      }
+      if (synth.paused) {
+        synth.resume();
+      }
       const ut = new SpeechSynthesisUtterance(text);
-      const voice = resolveActiveVoice();
+      const voice = opts.forceDefault ? null : resolveActiveVoice();
       if (voice) {
         ut.voice = voice;
         ut.lang = voice.lang || 'en-US';
@@ -1661,7 +1676,12 @@
         ut.lang = 'en-US';
       }
       ut.rate = typeof opts.rate === 'number' ? opts.rate : getSpeakRate();
-      window.speechSynthesis.speak(ut);
+      if (voice && !opts.forceDefault) {
+        ut.onerror = () => {
+          speak(text, { ...opts, forceDefault: true });
+        };
+      }
+      synth.speak(ut);
     }
 
     // ==========================================
@@ -2054,15 +2074,18 @@
           <div style="margin:20px 0;">
             <label for="voiceSelect" style="display:block;font-weight:700;font-size:14px;margin-bottom:8px;">使用する音声</label>
             <select id="voiceSelect">
-              <option value="" ${!savedURI ? 'selected' : ''}>自動（おすすめの高音質音声を優先）</option>
+              <option value="" ${!savedURI ? 'selected' : ''}>自動（${isIOSDevice() ? 'iPhone/iPad標準 en-US' : 'おすすめの高音質音声を優先'}）</option>
               ${voices.map(v => {
                 const uri = v.voiceURI || v.name;
-                const qualityTag = /natural|online|google|enhanced|premium|siri/i.test(v.name) ? ' ★高音質' : '';
+                const isSiri = /siri/i.test(v.name || '');
+                const qualityTag = isSiri
+                  ? '（Safariでは無音になる場合あり）'
+                  : (/natural|online|google|enhanced|premium/i.test(v.name) ? ' ★高音質' : '');
                 return `<option value="${esc(uri)}" ${savedURI === uri ? 'selected' : ''}>${esc(v.name)} (${esc(v.lang)})${qualityTag}</option>`;
               }).join('')}
             </select>
             <p class="small" style="margin:8px 0 0;">
-              現在の適用音声: <strong>${esc(activeVoice ? `${activeVoice.name} (${activeVoice.lang})` : '見つかりません（システム標準）')}</strong>
+              現在の適用音声: <strong>${esc(activeVoice ? `${activeVoice.name} (${activeVoice.lang})` : (isIOSDevice() ? 'iPhone/iPad 標準音声 (en-US)' : '見つかりません（システム標準）'))}</strong>
             </p>
           </div>
 
