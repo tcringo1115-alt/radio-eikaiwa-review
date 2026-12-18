@@ -1,7 +1,7 @@
 /**
- * ラジオ英会話 ダイアログデータ (通年完全版: Lesson 1〜165)
+ * ラジオ英会話 ダイアログデータ (通年完全版: Lesson 1〜175)
  * ※5の倍数（Review回）は除外
- * 全132レッスン・計 1006 問
+ * 全140レッスン・計 1068 問
  */
 const EXTERNAL_DIALOGS = [
 
@@ -6567,6 +6567,410 @@ const EXTERNAL_DIALOGS = [
     id: "L164-10",
     ja: "ぜひ見て、でも、ひとりでは見ないほうがいいよ!",
     en: "You should, but don’t watch it alone!"
+  },
+
+  // ==========================================
+  // Lesson 166
+  // ==========================================
+  {
+    lesson: 166,
+    id: "L166-01",
+    ja: "リチャード、「のびーるちゃん」の調整が完了し、映画も大好評ですね。",
+    en: "Richard, the adjustments to Nobiiru-chan are complete, and the movie is a huge success."
+  },
+  {
+    lesson: 166,
+    id: "L166-02",
+    ja: "ああ、センサーの設定は修正されたし、観客の反応もわれわれの予想を上回っている。",
+    en: "Yes, the sensor settings have been corrected, and the audience response has exceeded our expectations."
+  },
+  {
+    lesson: 166,
+    id: "L166-03",
+    ja: "では、製品の販売を中止することにはならないのですね。 そういうことで合っていますか?",
+    en: "So we’re not going to stop selling the product. Is that right?"
+  },
+  {
+    lesson: 166,
+    id: "L166-04",
+    ja: "そのとおりだ。 実際、LA支店向けの新しい生産計画を準備しているところだ。",
+    en: "That’s right. In fact, we’re preparing a new production schedule for the LA branch."
+  },
+  {
+    lesson: 166,
+    id: "L166-05",
+    ja: "そう聞いて安心しました。チームはその設定を修正するために、一生懸命取り組みましたから。",
+    en: "I’m relieved to hear that. The team worked hard to correct those settings."
+  },
+  {
+    lesson: 166,
+    id: "L166-06",
+    ja: "その努力が実を結んだんだ。 販売に関する問い合わせも、すでに増えている。",
+    en: "Their effort paid off. Sales inquiries have already increased."
+  },
+  {
+    lesson: 166,
+    id: "L166-07",
+    ja: "では、明日、次のキャンペーンについて話し合いましょう。",
+    en: "Then let’s discuss the next campaign tomorrow."
+  },
+
+  // ==========================================
+  // Lesson 167
+  // ==========================================
+  {
+    lesson: 167,
+    id: "L167-01",
+    ja: "ヤマモトさん、奇遇ですね! 車で通りかかったら、ガレージの窓越しにお姿が見えたんです。",
+    en: "Mr. Yamamoto, what a surprise! I saw you through the garage window as I drove past."
+  },
+  {
+    lesson: 167,
+    id: "L167-02",
+    ja: "リズさん! 車から異音がするので、点検してもらっているところです。 この前は病院まで送ってくださって、ありがとうございました。",
+    en: "Liz! I’m having a strange noise checked. Thanks again for driving me to the hospital."
+  },
+  {
+    lesson: 167,
+    id: "L167-03",
+    ja: "どういたしまして。ところで、トラットリア・ディ・メルローズには行ったことがありますか?",
+    en: "I was happy to help. By the way, have you ever been to Trattoria di Melrose?"
+  },
+  {
+    lesson: 167,
+    id: "L167-04",
+    ja: "いいえ、ありません。 かなり高級なお店だとは聞いていますが。",
+    en: "No, I haven’t. I hear it’s quite expensive."
+  },
+  {
+    lesson: 167,
+    id: "L167-05",
+    ja: "お料理にはそれだけの価値がありますよ。 今度、ご一緒しませんか?",
+    en: "The food is worth it. Would you like to go with me sometime?"
+  },
+  {
+    lesson: 167,
+    id: "L167-06",
+    ja: "そうですね…お誘いいただけるとは、とてもうれしいです。ええ、ぜひご一緒させてください。",
+    en: "Well… that’s very kind of you. Yes, I’d enjoy that."
+  },
+  {
+    lesson: 167,
+    id: "L167-07",
+    ja: "よかった。夕食をいただきながら、車のお話もできますね。",
+    en: "Wonderful. We can talk about cars over dinner."
+  },
+
+  // ==========================================
+  // Lesson 168
+  // ==========================================
+  {
+    lesson: 168,
+    id: "L168-01",
+    ja: "今度の週末にドライブしようと思っているんだけど。 どこかいい場所を知らない?",
+    en: "I’m thinking about taking a drive this weekend. Do you know any good places?"
+  },
+  {
+    lesson: 168,
+    id: "L168-02",
+    ja: "セドナはどう? アリゾナ州にあって、フェニックスからもそれほど遠くないよ。 私もずっと行ってみたかったの。",
+    en: "How about Sedona? It’s in Arizona, not too far from Phoenix. I’ve always wanted to visit."
+  },
+  {
+    lesson: 168,
+    id: "L168-03",
+    ja: "セドナはよさそうだね。 赤い岩山や美しい砂漠の景色を写真で見たことがあるよ。",
+    en: "Sedona sounds great. I’ve seen pictures of the red rocks and beautiful desert views."
+  },
+  {
+    lesson: 168,
+    id: "L168-04",
+    ja: "特に夕暮れ時は、すばらしい景色らしいよ。",
+    en: "They’re supposed to be amazing, especially around sunset."
+  },
+  {
+    lesson: 168,
+    id: "L168-05",
+    ja: "それなら、僕と一緒に行かない?",
+    en: "Then why don’t you come with me?"
+  },
+  {
+    lesson: 168,
+    id: "L168-06",
+    ja: "本当に? おすすめの場所を聞いているだけだと思ってた。",
+    en: "Really? I thought you were asking for a recommendation."
+  },
+  {
+    lesson: 168,
+    id: "L168-07",
+    ja: "もしかしたら、サラも行きたいと言ってくれるのを期待していたのかも。",
+    en: "Maybe I was hoping you’d want to go, too."
+  },
+  {
+    lesson: 168,
+    id: "L168-08",
+    ja: "わかった。 それなら、ぜひ一緒に行きたいな。",
+    en: "OK. In that case, I’d love to join you."
+  },
+
+  // ==========================================
+  // Lesson 169
+  // ==========================================
+  {
+    lesson: 169,
+    id: "L169-01",
+    ja: "イーサン、昨晩、起業家についてのテレビ番組を見たの。それを見て、将来について考えたよ。 あなたはどんな人になりたい?",
+    en: "Ethan, I watched a TV program about entrepreneurs last night. It made me think about the future. What kind of person do you want to become?"
+  },
+  {
+    lesson: 169,
+    id: "L169-02",
+    ja: "まだ、どんな仕事に就きたいかは決めていないんだ。",
+    en: "I haven’t decided on a career yet."
+  },
+  {
+    lesson: 169,
+    id: "L169-03",
+    ja: "それはかまわないよ。 つまり、どんな人柄の人になりたいかということ。",
+    en: "That’s OK. I mean, what qualities would you like to have?"
+  },
+  {
+    lesson: 169,
+    id: "L169-04",
+    ja: "ママのカレンのような、責任感のある大人になりたい。ママはシングルマザーで、僕をきちんと育ててくれたし、いつも周りの人たちの面倒も見ているんだ。",
+    en: "I want to be a responsible adult like my mom, Karen. She raised me well even though she’s a single mother, and she always takes care of other people."
+  },
+  {
+    lesson: 169,
+    id: "L169-05",
+    ja: "とてもすてきな答えね。",
+    en: "That’s a wonderful answer."
+  },
+  {
+    lesson: 169,
+    id: "L169-06",
+    ja: "ありがとう。 ママに誇りに思ってもらえるような人になりたいよ。",
+    en: "Thanks. I hope I can make her proud."
+  },
+
+  // ==========================================
+  // Lesson 171
+  // ==========================================
+  {
+    lesson: 171,
+    id: "L171-01",
+    ja: "もしもし、サトウ ユキコです。",
+    en: "Hello, this is Sato Yukiko."
+  },
+  {
+    lesson: 171,
+    id: "L171-02",
+    ja: "ユキコ、ネイサン・コールです。 あなたのチームと、アプリの共同開発の可能性について相談したいのですが。",
+    en: "Yukiko, this is Nathan Cole. I’d like to discuss a possible joint app project with your team."
+  },
+  {
+    lesson: 171,
+    id: "L171-03",
+    ja: "もちろんです。 オンライン会議と対面での会議では、どちらがよろしいですか?",
+    en: "Of course. Would you prefer an online meeting or an in-person meeting?"
+  },
+  {
+    lesson: 171,
+    id: "L171-04",
+    ja: "オンライン会議のほうが都合がいいですね。 いつがいちばんご都合よろしいですか?",
+    en: "An online meeting would be easier. When works best for you?"
+  },
+  {
+    lesson: 171,
+    id: "L171-05",
+    ja: "火曜日の午後か、木曜日の午前でしたら空いています。",
+    en: "I’m available Tuesday afternoon or Thursday morning."
+  },
+  {
+    lesson: 171,
+    id: "L171-06",
+    ja: "木曜日の午前が私には都合がいいです。 10時はいかがですか?",
+    en: "Thursday morning works for me. How about ten o’clock?"
+  },
+  {
+    lesson: 171,
+    id: "L171-07",
+    ja: "10時で大丈夫です。 事前に何か準備しておきましょうか?",
+    en: "Ten is perfect. Should I prepare anything in advance?"
+  },
+  {
+    lesson: 171,
+    id: "L171-08",
+    ja: "いいえ、アプリの構想については会議の際に説明します。",
+    en: "No, I’ll explain the app idea during the meeting."
+  },
+  {
+    lesson: 171,
+    id: "L171-09",
+    ja: "わかりました。 会議のリンクを送ってください。",
+    en: "OK. Please send me the meeting link."
+  },
+
+  // ==========================================
+  // Lesson 172
+  // ==========================================
+  {
+    lesson: 172,
+    id: "L172-01",
+    ja: "セオ、私が部屋に入ってきてから、ずっと何か考え込んでいるね。 何か気になることでもあるの?",
+    en: "Theo, you’ve been lost in thought since I came in. Is something on your mind?"
+  },
+  {
+    lesson: 172,
+    id: "L172-02",
+    ja: "この前、交差点で妙なことがあったんだ。 車に接触しそうになったんだけど、僕が車に気づくより先に、お母さんが警告してくれた。",
+    en: "Something strange happened at an intersection the other day. A car almost hit me, but Mom warned me before I even saw it."
+  },
+  {
+    lesson: 172,
+    id: "L172-03",
+    ja: "車が近づいてくる音を聞いたのよね。",
+    en: "She probably heard the car coming."
+  },
+  {
+    lesson: 172,
+    id: "L172-04",
+    ja: "そうかもしれない、でも、お母さんは反対側を見ていたんだ。まるでわかっていたみたいだった。",
+    en: "Maybe, but she was looking the other way. It was almost as if she knew."
+  },
+  {
+    lesson: 172,
+    id: "L172-05",
+    ja: "お父さんが前に「お母さんは勘がいい」って私に言ったことがあるよ。",
+    en: "Dad once told me, “Your mom has good intuition.”"
+  },
+  {
+    lesson: 172,
+    id: "L172-06",
+    ja: "今回は、ただの勘とは思えなかったよ。",
+    en: "This seemed like more than intuition."
+  },
+  {
+    lesson: 172,
+    id: "L172-07",
+    ja: "お母さんは、いろいろなことに気づくのが早いの。 それだけ。",
+    en: "Mom notices things quickly. That’s all."
+  },
+  {
+    lesson: 172,
+    id: "L172-08",
+    ja: "本当にそう思う?",
+    en: "You really think so?"
+  },
+  {
+    lesson: 172,
+    id: "L172-09",
+    ja: "ええ。 気のせいよ。",
+    en: "Yes. You’re imagining things."
+  },
+
+  // ==========================================
+  // Lesson 173
+  // ==========================================
+  {
+    lesson: 173,
+    id: "L173-01",
+    ja: "スーザン、どうしてみんな外に集まっているんですか? 何があったんです?",
+    en: "Susan, why is everyone standing outside? What’s going on?"
+  },
+  {
+    lesson: 173,
+    id: "L173-02",
+    ja: "向かいに住んでいるウィルソンさんの家のイヌが、前庭でひどく血を流しているのが見つかったんです。",
+    en: "The Wilsons’ dog across the street was bleeding badly in their front yard."
+  },
+  {
+    lesson: 173,
+    id: "L173-03",
+    ja: "それは大変だ。 イヌはまだそこにいるんですか?",
+    en: "That’s terrible. Is the dog still there?"
+  },
+  {
+    lesson: 173,
+    id: "L173-04",
+    ja: "いいえ、飼い主がもう動物病院へ連れていきました。",
+    en: "No, the owners have already taken it to an animal hospital."
+  },
+  {
+    lesson: 173,
+    id: "L173-05",
+    ja: "何に襲われたんでしょう。ボブキャットか、コヨーテかもしれませんね。",
+    en: "I wonder what attacked it. Maybe a bobcat or a coyote."
+  },
+  {
+    lesson: 173,
+    id: "L173-06",
+    ja: "近所の人たちもそう言っています。 今朝早くに起こったにちがいありません。",
+    en: "That’s what the neighbors are saying. It must have happened early this morning."
+  },
+  {
+    lesson: 173,
+    id: "L173-07",
+    ja: "おっと、すっかりあいさつを忘れていました。 おはようございます、レイノルズさん。",
+    en: "Oh, I completely forgot to greet you. Good morning, Ms. Reynolds."
+  },
+  {
+    lesson: 173,
+    id: "L173-08",
+    ja: "おはようございます、ヤマモトさん。",
+    en: "Good morning, Mr. Yamamoto."
+  },
+
+  // ==========================================
+  // Lesson 174
+  // ==========================================
+  {
+    lesson: 174,
+    id: "L174-01",
+    ja: "セオ、優勝おめでとう! 今、どんな気持ち?",
+    en: "Theo, congratulations on winning! How do you feel now?"
+  },
+  {
+    lesson: 174,
+    id: "L174-02",
+    ja: "思っていたほどうれしくないんだ。",
+    en: "I’m not as happy as I expected to be."
+  },
+  {
+    lesson: 174,
+    id: "L174-03",
+    ja: "どうしてそんなふうに思うの? 1位になったのに。",
+    en: "Why do you feel that way? You finished in first place."
+  },
+  {
+    lesson: 174,
+    id: "L174-04",
+    ja: "それはわかってる、 でも、期待していたほどいいスコアが出なかったんだ。 不注意なミスもしたし。",
+    en: "I know, but my score wasn’t as good as I had hoped. I made careless mistakes."
+  },
+  {
+    lesson: 174,
+    id: "L174-05",
+    ja: "自分に厳しすぎるよ。",
+    en: "You’re being very hard on yourself."
+  },
+  {
+    lesson: 174,
+    id: "L174-06",
+    ja: "そうかもしれない、でも、もっと上手にプレーできると思うんだ。 これからは、もう少し練習を増やすつもりだよ。",
+    en: "Maybe, but I know I can play better. I’m going to practice a little more from now on."
+  },
+  {
+    lesson: 174,
+    id: "L174-07",
+    ja: "ゴルフを楽しむ気持ちを忘れないなら、それもいいと思うよ。",
+    en: "That sounds reasonable, as long as you still enjoy playing."
+  },
+  {
+    lesson: 174,
+    id: "L174-08",
+    ja: "楽しんでいるよ。",
+    en: "I do."
   }
 ];
 

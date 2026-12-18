@@ -259,7 +259,7 @@
     }
   </style>
   <!-- キャッシュバスター付きで dialogs.js を読み込み -->
-  <script src="./dialogs.js?v=20261204_all"></script>
+  <script src="./dialogs.js?v=20261218_all"></script>
 </head>
 <body>
   <main class="wrap">
@@ -1433,6 +1433,76 @@
     "url": "https://get-the-dream.com/20261204",
     "status": "本文確認済み",
     "keySentence": null
+  },
+  {
+    "lesson": 166,
+    "theme": "発言パターン 判断を求める",
+    "url": "https://get-the-dream.com/20261207",
+    "status": "本文取得済み",
+    "keySentence": "We’re not going to stop selling the product. Is that right?"
+  },
+  {
+    "lesson": 167,
+    "theme": "発言パターン 経験を尋ねる",
+    "url": "https://get-the-dream.com/20261208",
+    "status": "本文取得済み",
+    "keySentence": "Have you ever been to Trattoria di Melrose?"
+  },
+  {
+    "lesson": 168,
+    "theme": "発言パターン おすすめを尋ねる",
+    "url": "https://get-the-dream.com/20261209",
+    "status": "本文取得済み",
+    "keySentence": "Do you know any good places?"
+  },
+  {
+    "lesson": 169,
+    "theme": "発言パターン 将来の展望を尋ねる",
+    "url": "https://get-the-dream.com/20261210",
+    "status": "本文取得済み",
+    "keySentence": "What kind of person do you want to become?"
+  },
+  {
+    "lesson": 170,
+    "theme": "今週の Review",
+    "url": "https://get-the-dream.com/20261211",
+    "status": "本文確認済み",
+    "keySentence": null
+  },
+  {
+    "lesson": 171,
+    "theme": "発言パターン 予定の確認",
+    "url": "https://get-the-dream.com/20261214",
+    "status": "本文取得済み",
+    "keySentence": "When works best for you?"
+  },
+  {
+    "lesson": 172,
+    "theme": "発言パターン 状況の確認① – 相手の異常",
+    "url": "https://get-the-dream.com/20261215",
+    "status": "本文取得済み",
+    "keySentence": "Is something on your mind?"
+  },
+  {
+    "lesson": 173,
+    "theme": "発言パターン 状況の確認② – その場の異常",
+    "url": "https://get-the-dream.com/20261216",
+    "status": "本文取得済み",
+    "keySentence": "What’s going on?"
+  },
+  {
+    "lesson": 174,
+    "theme": "発言パターン 感情を尋ねる",
+    "url": "https://get-the-dream.com/20261217",
+    "status": "本文取得済み",
+    "keySentence": "How do you feel now?"
+  },
+  {
+    "lesson": 175,
+    "theme": "今週の Review",
+    "url": "https://get-the-dream.com/20261218",
+    "status": "本文確認済み",
+    "keySentence": null
   }
 ]
   </script>
@@ -1442,7 +1512,7 @@
     'use strict';
 
     // ==========================================
-    // 1. カタログ読み込み（Lesson 1〜165、5の倍数は除外）
+    // 1. カタログ読み込み（Lesson 1〜175、5の倍数は除外）
     // ==========================================
     const rawCatalog = JSON.parse(document.querySelector('#catalog').textContent || '[]');
     // Review回（5の倍数）を自動除外
@@ -1536,7 +1606,7 @@
     function getAllAvailableDialogs() {
       const all = [];
       const custom = getCustomDialogs();
-      const maxLesson = rawCatalog.length ? Math.max(...rawCatalog.map(item => item.lesson)) : 165;
+      const maxLesson = rawCatalog.length ? Math.max(...rawCatalog.map(item => item.lesson)) : 175;
       for (let l = 1; l <= maxLesson; l++) {
         if (l % 5 === 0) continue;
         if (Array.isArray(custom[l]) && custom[l].length > 0) {
@@ -2115,7 +2185,7 @@
             <strong>より自然な音声にするヒント：</strong><br>
             ・<strong>Windows / Mac (Microsoft Edge)</strong>：「Natural (Online)」の音声（例: Jenny / Aria / Andrew）が非常に自然です。<br>
             ・<strong>Chrome</strong>：「Google US English」が標準音声より自然です。<br>
-            ・<strong>iPhone / iPad</strong>：「設定 ＞ アクセシビリティ ＞ 読み上げコンテンツ ＞ 声 ＞ 英語」から「拡張」または「プレミアム」音声をダウンロードすると飛躍的に良くなります。
+            ・<strong>iPhone / iPad</strong>：「設定 ＞ アクセシビリティ ＞ リーダーと読み上げ（iOS 18以前は「読み上げコンテンツ」）＞ 声 ＞ 英語」から「拡張」または「プレミアム」音声をダウンロードすると飛躍的に良くなります。
           </div>
         </article>
       `;
