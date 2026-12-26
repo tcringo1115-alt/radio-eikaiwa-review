@@ -1,7 +1,7 @@
 /**
- * ラジオ英会話 ダイアログデータ (通年完全版: Lesson 1〜175)
+ * ラジオ英会話 ダイアログデータ (通年完全版: Lesson 1〜180)
  * ※5の倍数（Review回）は除外
- * 全140レッスン・計 1068 問
+ * 全144レッスン・計 1105 問
  */
 const EXTERNAL_DIALOGS = [
 
@@ -6971,6 +6971,244 @@ const EXTERNAL_DIALOGS = [
     id: "L174-08",
     ja: "楽しんでいるよ。",
     en: "I do."
+  },
+
+  // ==========================================
+  // Lesson 176
+  // ==========================================
+  {
+    lesson: 176,
+    id: "L176-01",
+    ja: "クレア、明日の夜、2人で外食しない?",
+    en: "Claire, why don’t we go out for dinner tomorrow night?"
+  },
+  {
+    lesson: 176,
+    id: "L176-02",
+    ja: "でも、赤ちゃんの世話は誰がするの?",
+    en: "But who will take care of the baby?"
+  },
+  {
+    lesson: 176,
+    id: "L176-03",
+    ja: "ベビーシッターを頼めばいいよ。 僕たちにも、2人で過ごす夜が必要だよ。",
+    en: "We can ask a babysitter. We deserve an evening to ourselves."
+  },
+  {
+    lesson: 176,
+    id: "L176-04",
+    ja: "そうね。どんなお店を考えているの?",
+    en: "True. What kind of place do you have in mind?"
+  },
+  {
+    lesson: 176,
+    id: "L176-05",
+    ja: "どこか特別なところさ。いいレストランで食事をして、また恋人同士に戻ったような気分を楽しもうよ。",
+    en: "Somewhere special. Let’s enjoy a good restaurant and feel like we’re dating again."
+  },
+  {
+    lesson: 176,
+    id: "L176-06",
+    ja: "いい考えね。あなたにとって、いいレストランの条件は何?",
+    en: "I like that idea. What do you look for in a good restaurant?"
+  },
+  {
+    lesson: 176,
+    id: "L176-07",
+    ja: "君がリラックスできるところ。",
+    en: "A place where you can relax."
+  },
+  {
+    lesson: 176,
+    id: "L176-08",
+    ja: "優しいのね。トラットリア・ディ・メルローズに行ってみない?",
+    en: "That’s sweet. Should we try Trattoria di Melrose?"
+  },
+  {
+    lesson: 176,
+    id: "L176-09",
+    ja: "完璧だね。予約しておくよ。",
+    en: "Perfect. I’ll make a reservation."
+  },
+
+  // ==========================================
+  // Lesson 177
+  // ==========================================
+  {
+    lesson: 177,
+    id: "L177-01",
+    ja: "ジェームズ、ミラーさんのウェブサイトリニューアルのスケジュールはどうなっていますか?",
+    en: "James, how is the project schedule for Mr. Miller’s website redesign?"
+  },
+  {
+    lesson: 177,
+    id: "L177-02",
+    ja: "順調に進んでいます。デザインは完成し、開発チームが最後のページを仕上げているところです。",
+    en: "We’re making good progress. The design is finished, and the development team is completing the final pages."
+  },
+  {
+    lesson: 177,
+    id: "L177-03",
+    ja: "納期が近づいているので、納品前にすべて確認しておきたいです。いつごろ完成すると思いますか?",
+    en: "The deadline is approaching, so I’d like to review everything before delivery. When do you think it’ll be ready?"
+  },
+  {
+    lesson: 177,
+    id: "L177-04",
+    ja: "水曜日の午後までには、チームが仕上げられると思います。ミラーさんにお見せする前に、2日間確認していただけます。",
+    en: "I expect the team to finish by Wednesday afternoon. That gives you two days to check it before we present it to Mr. Miller."
+  },
+  {
+    lesson: 177,
+    id: "L177-05",
+    ja: "よかった。準備ができ次第、テストサイトのリンクを送ってください。",
+    en: "Great. Please send me the link to the test site as soon as it’s ready."
+  },
+  {
+    lesson: 177,
+    id: "L177-06",
+    ja: "承知しました。",
+    en: "Certainly."
+  },
+
+  // ==========================================
+  // Lesson 178
+  // ==========================================
+  {
+    lesson: 178,
+    id: "L178-01",
+    ja: "こんにちは、グランドビューホテルです。どのようなご用件でしょうか?",
+    en: "Good afternoon, Grandview Hotel. How may I help you?"
+  },
+  {
+    lesson: 178,
+    id: "L178-02",
+    ja: "こんにちは、昨晩そちらに泊まったのですが、508号室に財布を忘れたと思います。",
+    en: "Hi. I stayed there last night, and I think I left my wallet in room 508."
+  },
+  {
+    lesson: 178,
+    id: "L178-03",
+    ja: "お名前を教えていただけますか?",
+    en: "May I have your name, please?"
+  },
+  {
+    lesson: 178,
+    id: "L178-04",
+    ja: "秋乃ろーざです。今朝10時にチェックアウトしました。",
+    en: "Akino Roza. I checked out at ten this morning."
+  },
+  {
+    lesson: 178,
+    id: "L178-05",
+    ja: "どのような財布か教えていただけますか?",
+    en: "Could you describe the wallet?"
+  },
+  {
+    lesson: 178,
+    id: "L178-06",
+    ja: "小さな黒い革の財布です。机の上に置き忘れたかもしれません。",
+    en: "It’s small, black, and made of leather. I may have left it on the desk."
+  },
+  {
+    lesson: 178,
+    id: "L178-07",
+    ja: "客室係に確認しますので、少々お待ちください。",
+    en: "Please hold while I check with housekeeping."
+  },
+  {
+    lesson: 178,
+    id: "L178-08",
+    ja: "わかりました。",
+    en: "Of course."
+  },
+  {
+    lesson: 178,
+    id: "L178-09",
+    ja: "朗報です! 見つかりましたよ!",
+    en: "Good news! We found it!"
+  },
+  {
+    lesson: 178,
+    id: "L178-10",
+    ja: "よかった! 私宛てに郵送していただけますか?",
+    en: "Wonderful! Could you mail it to me?"
+  },
+  {
+    lesson: 178,
+    id: "L178-11",
+    ja: "かしこまりました。本日その手配をいたします。",
+    en: "Certainly. We’ll arrange that today."
+  },
+
+  // ==========================================
+  // Lesson 179
+  // ==========================================
+  {
+    lesson: 179,
+    id: "L179-01",
+    ja: "911です。どうされましたか?",
+    en: "911. What is your emergency?"
+  },
+  {
+    lesson: 179,
+    id: "L179-02",
+    ja: "私のアパートの建物の前で、男性が倒れました。",
+    en: "A man has collapsed outside my apartment building."
+  },
+  {
+    lesson: 179,
+    id: "L179-03",
+    ja: "意識はありますか?",
+    en: "Is he conscious?"
+  },
+  {
+    lesson: 179,
+    id: "L179-04",
+    ja: "いいえ、でも呼吸はしています。",
+    en: "No, but he is breathing."
+  },
+  {
+    lesson: 179,
+    id: "L179-05",
+    ja: "わかりました。正確な住所を教えてください。",
+    en: "Good. What is the exact address?"
+  },
+  {
+    lesson: 179,
+    id: "L179-06",
+    ja: "ウエスト・メルローズ・アベニュー1840番地です。",
+    en: "1840 West Melrose Avenue."
+  },
+  {
+    lesson: 179,
+    id: "L179-07",
+    ja: "救急車が向かっています。彼のそばにいて、きつい服があれば緩めてあげてください。",
+    en: "An ambulance is on the way. Stay with him and loosen any tight clothing."
+  },
+  {
+    lesson: 179,
+    id: "L179-08",
+    ja: "水を飲ませたほうがいいですか?",
+    en: "Should I give him water?"
+  },
+  {
+    lesson: 179,
+    id: "L179-09",
+    ja: "いいえ。動かさずにそのままにして、呼吸を見守ってください。",
+    en: "No. Keep him still and watch his breathing."
+  },
+  {
+    lesson: 179,
+    id: "L179-10",
+    ja: "わかりました。急いでください。",
+    en: "Understood. Please hurry."
+  },
+  {
+    lesson: 179,
+    id: "L179-11",
+    ja: "まもなく救助が到着します。電話を切らずにそのままお待ちください。救急隊員が到着する前に彼の状態に変化があったら教えてください。",
+    en: "Help will arrive shortly. Stay on the line with me. Tell me if his condition changes before the paramedics arrive."
   }
 ];
 

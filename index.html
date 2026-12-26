@@ -259,7 +259,7 @@
     }
   </style>
   <!-- キャッシュバスター付きで dialogs.js を読み込み -->
-  <script src="./dialogs.js?v=20261218_all"></script>
+  <script src="./dialogs.js?v=20261226_all"></script>
 </head>
 <body>
   <main class="wrap">
@@ -1503,6 +1503,41 @@
     "url": "https://get-the-dream.com/20261218",
     "status": "本文確認済み",
     "keySentence": null
+  },
+  {
+    "lesson": 176,
+    "theme": "発言パターン 好み・嗜好を尋ねる",
+    "url": "https://get-the-dream.com/20261221",
+    "status": "本文取得済み",
+    "keySentence": "What do you look for in a good restaurant?"
+  },
+  {
+    "lesson": 177,
+    "theme": "発言パターン 見込みを尋ねる",
+    "url": "https://get-the-dream.com/20261222",
+    "status": "本文取得済み",
+    "keySentence": "When do you think it’ll be ready?"
+  },
+  {
+    "lesson": 178,
+    "theme": "シナリオ ホテルでの忘れ物",
+    "url": "https://get-the-dream.com/20261223",
+    "status": "本文取得済み",
+    "keySentence": "I stayed there last night, and I think I left my wallet in room 508."
+  },
+  {
+    "lesson": 179,
+    "theme": "シナリオ 911",
+    "url": "https://get-the-dream.com/20261224",
+    "status": "本文取得済み",
+    "keySentence": "A man has collapsed outside my apartment building."
+  },
+  {
+    "lesson": 180,
+    "theme": "今週の Review",
+    "url": "https://get-the-dream.com/20261225",
+    "status": "本文確認済み",
+    "keySentence": null
   }
 ]
   </script>
@@ -1512,7 +1547,7 @@
     'use strict';
 
     // ==========================================
-    // 1. カタログ読み込み（Lesson 1〜175、5の倍数は除外）
+    // 1. カタログ読み込み（Lesson 1〜180、5の倍数は除外）
     // ==========================================
     const rawCatalog = JSON.parse(document.querySelector('#catalog').textContent || '[]');
     // Review回（5の倍数）を自動除外
@@ -1606,7 +1641,7 @@
     function getAllAvailableDialogs() {
       const all = [];
       const custom = getCustomDialogs();
-      const maxLesson = rawCatalog.length ? Math.max(...rawCatalog.map(item => item.lesson)) : 175;
+      const maxLesson = rawCatalog.length ? Math.max(...rawCatalog.map(item => item.lesson)) : 180;
       for (let l = 1; l <= maxLesson; l++) {
         if (l % 5 === 0) continue;
         if (Array.isArray(custom[l]) && custom[l].length > 0) {
